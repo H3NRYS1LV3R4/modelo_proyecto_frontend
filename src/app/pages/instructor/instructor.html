@@ -1,0 +1,56 @@
+<div class="container mt-5">
+    <h1>
+        <div>{{title()}}</div>
+    </h1>
+    <hr>
+    <form #form="ngForm" (ngSubmit)="save(form)" class="row g-3" method="post" novalidate>       
+        <div class="col-md-12">
+            <label for="inputEmail" class="form-label">E-Mail</label>
+            <input type="email" class="form-control" [disabled]="type == 'V'" [(ngModel)]="instructor().mail" name="mail" id="mail" [ngClass]="{'border-danger': email.errors}" required email #email="ngModel">
+            @if (email.invalid && email.touched) {
+                <div style="color:red">
+                @if(email.errors?.['required']) {<small>El email es requerido</small>}
+                @if(email.errors?.['email']) {<small>El email es inválido</small>}
+                </div>
+            }
+        </div>
+
+        <div class="col-12">
+            <label for="inputName" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="inputName" [disabled]="type == 'V'" [(ngModel)]="instructor().nombre" name="nombre" [ngClass]="{'border-danger': nombre.errors}" required minlength="3" #nombre="ngModel">
+            @if(nombre.invalid && nombre.touched) {
+                <div style="color:red">
+                    @if (nombre.errors?.['required']) {<small>El nombre es requerido</small>}
+                    @if (nombre.errors?.['minlength']) {<small>El nombre debe tener por lo menos 3 caracteres</small>}
+                </div>
+            }
+        </div>
+
+        <div class="col-6">
+            <label for="inputEspecialidad" class="form-label">Especialidad</label>
+            <input type="text" class="form-control" id="inputEspecialidad"[disabled]="type == 'V'" [(ngModel)]="instructor().especialidad" name="especialidad" [ngClass]="{'border-danger': especialidad.errors}" required #especialidad="ngModel">
+            @if(especialidad.invalid && especialidad.touched) {
+                <div style="color:red">
+                    <small>La especialidad es requerida</small>
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <label for="inputExperiencia" class="form-label">Experiencia</label>
+            <input type="number" class="form-control" id="inputExperiencia"[disabled]="type == 'V'" [(ngModel)]="instructor().experiencia" name="experiencia" [ngClass]="{'border-danger': experiencia.errors}" required min="1" max="50" #experiencia="ngModel">
+            @if(experiencia.invalid && experiencia.touched) {
+                <div style="color:red">
+                    @if(experiencia.errors?.['required']) {<small>La experiencia es requerida</small>}
+                    @if(experiencia.errors?.['min'] || experiencia.errors?.['max']) {
+                        <small>La experiencia debe estar entre 1 y 50 años</small>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary me-2" [disabled]="type == 'V' || form.invalid">Guardar</button>
+            <a class="btn btn-secondary" href="/listado-instructor">Cancelar</a>
+        </div>
+    </form>
+</div>

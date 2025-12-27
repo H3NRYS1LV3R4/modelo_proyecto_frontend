@@ -1,0 +1,50 @@
+<div class="container mt-2">
+    <h2>Gestión de Instructores</h2>
+    <hr>
+    <button class="btn btn-primary" (click)="openNewInstructor()">Nuevo</button>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>E-Mail</th>
+                <th>Especialidad</th>
+                <th>Años Exp.</th>
+                <th>F.Registro</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (instructor of instructores().content; track $index) {
+                <tr>
+                    <td>{{instructor.codigo | lpad: 6: '0' }}</td>
+                    <td>{{instructor.nombre | uppercase}}</td>
+                    <td>{{instructor.mail}}</td>
+                    <td>{{instructor.especialidad}}</td>
+                    <td>{{instructor.experiencia}}</td>
+                    <td>{{instructor.fecRegistro | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+                    <td>
+                        <button class="btn btn-secondary me-2" (click)="openViewInstructor(instructor.codigo)">V</button>
+                        <button class="btn btn-warning me-2" (click)="openEditInstructor(instructor.codigo)">E</button>
+                        <button class="btn btn-danger" (click)="removeInstructor(instructor.codigo)">D</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-end">
+            <li class="page-item " >
+                <button class="page-link" (click)="loadInstructores(1)"><<</button>
+            </li>
+            @for(i of ranges(instructores().page.totalPages); track i) {
+            <li class="page-item">
+                <button class="page-link" (click)="loadInstructores(i)">{{i}}</button>
+            </li>
+            }
+            <li class="page-item" >
+                <button class="page-link" (click)="loadInstructores(instructores().page!.totalPages)">>></button>
+            </li>
+        </ul>
+    </nav>
+</div>
